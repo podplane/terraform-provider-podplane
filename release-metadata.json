@@ -1,6 +1,6 @@
 {
   "source_repository": "podplane/podplane",
-  "source_tag": "v0.18.0",
-  "source_commit": "3d647b17cb30d83b55ba7630426f81de491ca2c1",
-  "provider_version": "1.118.0"
+  "source_tag": "v0.19.0",
+  "source_commit": "5f44a3d1341ed3e2af17b9c24c7916c387b657be",
+  "provider_version": "1.119.0"
 }
