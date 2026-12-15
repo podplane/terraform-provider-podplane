@@ -9,10 +9,8 @@ help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  %-15s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 setup: ## Install Git hooks
-	@hooks=$$(git rev-parse --git-path hooks); \
-	mkdir -p "$$hooks"; \
-	cp scripts/git-hooks/pre-commit scripts/git-hooks/commit-msg "$$hooks/"; \
-	chmod +x "$$hooks/pre-commit" "$$hooks/commit-msg"
+	@ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
+	@ln -sf ../../scripts/git-hooks/commit-msg .git/hooks/commit-msg
 
 precommit: ## Check publication metadata and shell syntax (read-only)
 	@test -s README.md && test -s LICENSE && test -s releases.asc
